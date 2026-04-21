@@ -35,9 +35,6 @@ Edit `.env` in the project root:
 SECRET_KEY=your-secret-key
 DEBUG=True
 
-# Leave DB_PASSWORD empty to use SQLite (local dev)
-DB_PASSWORD=
-
 # Fill in for PostgreSQL
 DB_NAME=resume_analyzer
 DB_USER=postgres

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Results</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+    h1 { color: #333; }
+    .card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .score { font-size: 3rem; font-weight: bold; color: #2e7d32; }
+    .score-label { color: #666; font-size: 0.9rem; }
+    .tag { display: inline-block; background: #e3f2fd; color: #1565c0; border-radius: 4px; padding: 3px 10px; margin: 3px; font-size: 0.85rem; }
+    .tag.missing { background: #fce4ec; color: #c62828; }
+    .tag.weak { background: #fff3e0; color: #e65100; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .error { color: #c62828; background: #fce4ec; padding: 10px; border-radius: 4px; }
+    a { color: #1565c0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Resume Analysis Results</h1>
+
+  <div class="card">
+    <div class="score">{{ score }}%</div>
+    <div class="score-label">Match Score</div>
+  </div>
+
+  {% if ai_error %}
+  <div class="card">
+    <div class="error">AI suggestions unavailable: {{ ai_error }}</div>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <h2>Resume Skills</h2>
+    {% for skill in resume_skills %}<span class="tag">{{ skill }}</span>{% empty %}<p>None detected.</p>{% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>Job Required Skills</h2>
+    {% for skill in job_skills %}<span class="tag">{{ skill }}</span>{% empty %}<p>None detected.</p>{% endfor %}
+  </div>
+
+  {% if skill_gap %}
+  <div class="card">
+    <h2>Skill Gap</h2>
+    {% for skill in skill_gap %}<span class="tag missing">{{ skill }}</span>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if missing_skills %}
+  <div class="card">
+    <h2>Missing Skills</h2>
+    {% for skill in missing_skills %}<span class="tag missing">{{ skill }}</span>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if weak_areas %}
+  <div class="card">
+    <h2>Weak Areas</h2>
+    {% for area in weak_areas %}<span class="tag weak">{{ area }}</span>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if suggestions %}
+  <div class="card">
+    <h2>Suggestions</h2>
+    <ul>{% for s in suggestions %}<li>{{ s }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  {% if improved_resume_points %}
+  <div class="card">
+    <h2>Improved Resume Points</h2>
+    <ul>{% for point in improved_resume_points %}<li>{{ point }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <p><a href="/">Analyze another resume</a></p>
+</body>
+</html>
